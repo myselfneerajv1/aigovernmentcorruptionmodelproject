@@ -12,6 +12,9 @@ import VendorWatch from "@/pages/VendorWatch";
 import PoliticianMonitor from "@/pages/PoliticianMonitor";
 import Reports from "@/pages/Reports";
 import AdminPanel from "@/pages/AdminPanel";
+import Alerts from "@/pages/Alerts";
+import AuditLogs from "@/pages/AuditLogs";
+import Settings from "@/pages/Settings";
 import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +35,9 @@ const App = () => (
             <Route path="/politicians" element={<PoliticianMonitor />} />
             <Route path="/reports" element={<Reports />} />
             <Route path="/admin" element={<AdminPanel />} />
+            <Route path="/alerts" element={<Alerts />} />
+            <Route path="/audit-logs" element={<AuditLogs />} />
+            <Route path="/settings" element={<Settings />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

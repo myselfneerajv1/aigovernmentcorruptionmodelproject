@@ -1,19 +1,22 @@
 import { NavLink, useLocation } from "react-router-dom";
 import { 
-  LayoutDashboard, Search, GitBranch, Building2, Users, FileText, Settings, Shield, 
-  AlertTriangle, ChevronLeft, ChevronRight
+  LayoutDashboard, Search, GitBranch, Building2, Users, FileText, Settings as SettingsIcon, Shield, 
+  AlertTriangle, ChevronLeft, ChevronRight, Bell, Activity, SlidersHorizontal
 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+  { to: "/alerts", icon: Bell, label: "Alerts" },
   { to: "/tenders", icon: Search, label: "Tender Explorer" },
   { to: "/money-trail", icon: GitBranch, label: "Money Trail" },
   { to: "/vendors", icon: Building2, label: "Vendor Watch" },
   { to: "/politicians", icon: Users, label: "Politician Monitor" },
   { to: "/reports", icon: FileText, label: "Reports" },
-  { to: "/admin", icon: Settings, label: "Admin Panel" },
+  { to: "/audit-logs", icon: Activity, label: "Audit Logs" },
+  { to: "/admin", icon: SettingsIcon, label: "Admin Panel" },
+  { to: "/settings", icon: SlidersHorizontal, label: "Settings" },
 ];
 
 const AppSidebar = () => {
@@ -27,12 +30,17 @@ const AppSidebar = () => {
     )}>
       {/* Logo */}
       <div className="h-16 flex items-center px-4 border-b border-border gap-3">
-        <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center flex-shrink-0">
-          <Shield className="w-4 h-4 text-primary-foreground" />
+        <div className="w-8 h-8 rounded-full shadow-sm overflow-hidden flex-shrink-0 border border-border/50 bg-white flex flex-col items-center justify-center">
+            {/* Simple CSS Indian Flag */}
+            <div className="w-full relative h-[33.33%] bg-[#FF9933]"></div>
+            <div className="w-full relative h-[33.33%] bg-white flex items-center justify-center">
+                <div className="w-3 h-3 rounded-full border border-[#000080]" />
+            </div>
+            <div className="w-full relative h-[33.33%] bg-[#138808]"></div>
         </div>
         {!collapsed && (
           <div className="overflow-hidden">
-            <h1 className="text-sm font-bold text-foreground leading-tight">SatyaTrack</h1>
+            <h1 className="text-sm font-bold text-foreground leading-tight">Indian Government</h1>
             <p className="text-[10px] text-muted-foreground">Corruption Detection AI</p>
           </div>
         )}

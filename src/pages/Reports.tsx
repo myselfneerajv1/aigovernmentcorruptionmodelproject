@@ -7,10 +7,28 @@ import { useState } from "react";
 
 const Reports = () => {
   const [generating, setGenerating] = useState(false);
+  const [downloadingId, setDownloadingId] = useState<number | null>(null);
+  const [downloadedId, setDownloadedId] = useState<number | null>(null);
 
   const handleGenerate = () => {
     setGenerating(true);
     setTimeout(() => setGenerating(false), 2000);
+  };
+
+  const handleDownload = (id: number, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setDownloadingId(id);
+    
+    // Simulate network request
+    setTimeout(() => {
+        setDownloadingId(null);
+        setDownloadedId(id);
+        
+        // Reset success state after 2 seconds
+        setTimeout(() => {
+            setDownloadedId(null);
+        }, 2000);
+    }, 1500);
   };
 
   return (
@@ -46,8 +64,14 @@ const Reports = () => {
             <select className="w-full h-10 rounded-lg bg-secondary border-none px-3 text-sm">
               <option>All Departments</option>
               <option>MoRTH</option>
-              <option>MoRD</option>
+              <option>NHAI</option>
+              <option>MoR</option>
+              <option>MoP</option>
+              <option>MoC</option>
+              <option>MeitY</option>
+              <option>MHA</option>
               <option>MoHUA</option>
+              <option>MoRD</option>
               <option>MoE</option>
             </select>
           </div>
@@ -94,8 +118,23 @@ const Reports = () => {
                   </div>
                 </div>
               </div>
-              <button className="p-2 rounded-lg hover:bg-secondary transition-colors">
-                <Download className="w-4 h-4 text-muted-foreground" />
+              <button 
+                onClick={(e) => handleDownload(i, e)}
+                disabled={downloadingId === i || downloadedId === i}
+                className={`p-2 rounded-lg transition-all flex items-center justify-center min-w-[36px] min-h-[36px] ${
+                    downloadedId === i ? 'bg-success/20 text-success hover:bg-success/30' :
+                    downloadingId === i ? 'bg-secondary text-primary' : 
+                    'text-muted-foreground hover:text-foreground hover:bg-secondary'
+                }`}
+                title="Download Report"
+              >
+                  {downloadingId === i ? (
+                      <div className="w-4 h-4 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+                  ) : downloadedId === i ? (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-success"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  ) : (
+                      <Download className="w-4 h-4 text-muted-foreground" />
+                  )}
               </button>
             </motion.div>
           ))}

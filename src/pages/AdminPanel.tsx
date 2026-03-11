@@ -20,10 +20,8 @@ const AdminPanel = () => {
           </div>
           <div className="space-y-2">
             {[
-              { name: "Rajiv Sharma", role: "Admin", email: "rajiv@cag.gov.in", status: "active" },
-              { name: "Priya Mehta", role: "Auditor", email: "priya@cag.gov.in", status: "active" },
-              { name: "Amit Verma", role: "Viewer", email: "amit@media.com", status: "active" },
-              { name: "Sunita Das", role: "Auditor", email: "sunita@cag.gov.in", status: "inactive" },
+              { name: "neeraj kumar", role: "Admin", email: "neeraj@cag.gov.in", status: "active" },
+              
             ].map((user, i) => (
               <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
                 <div className="flex items-center gap-3">
